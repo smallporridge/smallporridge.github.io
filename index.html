@@ -33,7 +33,7 @@
   <link rel="canonical" href="https://smallporridge.github.io/">
   <link rel="shortcut icon" href="/img/favicon.jpg">
   <link rel="preload" href="/img/profile.png" as="image">
-  <link rel="stylesheet" href="/css/index.css?v=20260719-no-water-v1">
+  <link rel="stylesheet" href="/css/index.css?v=20260728-academic-timeline-v1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -150,19 +150,19 @@
               </div>
               <div class="metrics-grid" aria-label="Academic profile">
                 <div class="metric-card" data-pet-avoid>
-                  <strong>3243</strong>
+                  <strong data-scholar-citations>3243</strong>
                   <span>Citations</span>
                 </div>
                 <div class="metric-card" data-pet-avoid>
-                  <strong>28</strong>
+                  <strong data-scholar-h-index>28</strong>
                   <span>h-index</span>
                 </div>
                 <div class="metric-card" data-pet-avoid>
-                  <strong>63</strong>
+                  <strong data-publication-count>63</strong>
                   <span>Published papers</span>
                 </div>
                 <div class="metric-card" data-pet-avoid>
-                  <strong>20</strong>
+                  <strong data-lead-author-count>20</strong>
                   <span>Lead-author papers</span>
                 </div>
               </div>
@@ -228,18 +228,76 @@
           applying language models to IR problems including personalization, social simulation, retrieval-augmented
           generation, LLM agents, and health-related model audits.
         </p>
-        <figure class="research-visual" data-research-visual role="img" tabindex="0" aria-label="Interactive conceptual map of research directions">
-          <div class="research-visual-inner" data-research-layer>
-            <img src="/img/research-map-yujia-v3.png?v=20260709-imagegen3" alt="Conceptual illustration of information retrieval, personalization, social simulation, LLM agents, and health-related model audits">
-            <span class="research-flow flow-a" aria-hidden="true"></span>
-            <span class="research-flow flow-b" aria-hidden="true"></span>
-            <span class="research-flow flow-c" aria-hidden="true"></span>
-            <span class="research-node node-ai" data-node-label="Information Retrieval" aria-hidden="true"><span>Information Retrieval</span></span>
-            <span class="research-node node-health" data-node-label="Personalization" aria-hidden="true"><span>Personalization</span></span>
-            <span class="research-node node-digital" data-node-label="Social Simulation" aria-hidden="true"><span>Social Simulation</span></span>
-            <span class="research-node node-social" data-node-label="LLM Agents" aria-hidden="true"><span>LLM Agents</span></span>
+        <section class="academic-timeline" data-academic-timeline aria-labelledby="academic-timeline-title">
+          <div class="academic-timeline-head">
+            <div>
+              <p class="timeline-eyebrow">Academic Journey</p>
+              <h3 id="academic-timeline-title">From personalized search to human-centered LLMs</h3>
+            </div>
+            <span class="timeline-range">2015 — Present</span>
           </div>
-        </figure>
+
+          <div class="timeline-track" role="tablist" aria-label="Academic milestones">
+            <span class="timeline-track-line" aria-hidden="true"></span>
+            <button class="timeline-node" id="timeline-tab-2015" type="button" role="tab" aria-selected="false" aria-controls="timeline-panel-2015" data-timeline-key="2015" style="--timeline-position: 2%;">
+              <span class="timeline-dot" aria-hidden="true"></span><span class="timeline-year">2015</span><span class="timeline-label">B.S.</span>
+            </button>
+            <button class="timeline-node" id="timeline-tab-2018" type="button" role="tab" aria-selected="false" aria-controls="timeline-panel-2018" data-timeline-key="2018" style="--timeline-position: 20%;">
+              <span class="timeline-dot" aria-hidden="true"></span><span class="timeline-year">2018</span><span class="timeline-label">First paper</span>
+            </button>
+            <button class="timeline-node" id="timeline-tab-2019" type="button" role="tab" aria-selected="false" aria-controls="timeline-panel-2019" data-timeline-key="2019" style="--timeline-position: 38%;">
+              <span class="timeline-dot" aria-hidden="true"></span><span class="timeline-year">2019</span><span class="timeline-label">Ph.D.</span>
+            </button>
+            <button class="timeline-node" id="timeline-tab-2022" type="button" role="tab" aria-selected="false" aria-controls="timeline-panel-2022" data-timeline-key="2022" style="--timeline-position: 57%;">
+              <span class="timeline-dot" aria-hidden="true"></span><span class="timeline-year">2022</span><span class="timeline-label">NUS visit</span>
+            </button>
+            <button class="timeline-node is-active" id="timeline-tab-2024" type="button" role="tab" aria-selected="true" aria-controls="timeline-panel-2024" data-timeline-key="2024" style="--timeline-position: 78%;">
+              <span class="timeline-dot" aria-hidden="true"></span><span class="timeline-year">2024</span><span class="timeline-label">Tsinghua</span>
+            </button>
+            <button class="timeline-node" id="timeline-tab-2026" type="button" role="tab" aria-selected="false" aria-controls="timeline-panel-2026" data-timeline-key="2026" style="--timeline-position: 98%;">
+              <span class="timeline-dot" aria-hidden="true"></span><span class="timeline-year">2026</span><span class="timeline-label">Now</span>
+            </button>
+          </div>
+
+          <div class="research-phase-track" aria-label="Research evolution">
+            <button class="research-phase phase-personalization" type="button" data-timeline-target="2018"><span>Personalization</span><small>2018–2022</small></button>
+            <button class="research-phase phase-generation" type="button" data-timeline-target="2022"><span>Generative Retrieval &amp; RAG</span><small>2022–2024</small></button>
+            <button class="research-phase phase-agents" type="button" data-timeline-target="2024"><span>LLM Agents · Social Simulation · Health AI</span><small>2024–Present</small></button>
+          </div>
+
+          <div class="timeline-detail" aria-live="polite">
+            <article class="timeline-panel" id="timeline-panel-2015" role="tabpanel" aria-labelledby="timeline-tab-2015" data-timeline-panel="2015" hidden>
+              <div class="timeline-panel-period">2015–2019</div>
+              <div class="timeline-panel-copy"><h4>B.S. · Renmin University of China</h4><p>Built a foundation in information science and began exploring how search systems can better understand individual users.</p></div>
+              <div class="timeline-panel-tags"><span>School of Information</span><span>Information Retrieval</span></div>
+            </article>
+            <article class="timeline-panel" id="timeline-panel-2018" role="tabpanel" aria-labelledby="timeline-tab-2018" data-timeline-panel="2018" hidden>
+              <div class="timeline-panel-period">2018</div>
+              <div class="timeline-panel-copy"><h4>First research milestone</h4><p>Started research on personalized search and received the Best Student Paper Award at CCIR.</p></div>
+              <div class="timeline-panel-links"><a href="/attaches/CCIR2018.pdf">Dynamic Personalized Search</a></div>
+            </article>
+            <article class="timeline-panel" id="timeline-panel-2019" role="tabpanel" aria-labelledby="timeline-tab-2019" data-timeline-panel="2019" hidden>
+              <div class="timeline-panel-period">2019–2024</div>
+              <div class="timeline-panel-copy"><h4>Ph.D. · Gaoling School of Artificial Intelligence</h4><p>Advanced personalized search from behavioral representation toward model-based and generative information retrieval.</p></div>
+              <div class="timeline-panel-links"><a href="/attaches/WSDM2020.pdf">External-memory Search</a><a href="/attaches/SIGIR2021.pdf">Group-based Search</a></div>
+            </article>
+            <article class="timeline-panel" id="timeline-panel-2022" role="tabpanel" aria-labelledby="timeline-tab-2022" data-timeline-panel="2022" hidden>
+              <div class="timeline-panel-period">2022–2023</div>
+              <div class="timeline-panel-copy"><h4>Visiting student · NUS NExT++</h4><p>Expanded the research agenda from personalized retrieval to model-based indexing, generative retrieval, and retrieval-augmented language models.</p></div>
+              <div class="timeline-panel-links"><a href="/attaches/TOIS2024_ROGER.pdf">ROGER</a><a href="/attaches/DynamicRetriever.pdf">DynamicRetriever</a></div>
+            </article>
+            <article class="timeline-panel is-active" id="timeline-panel-2024" role="tabpanel" aria-labelledby="timeline-tab-2024" data-timeline-panel="2024">
+              <div class="timeline-panel-period">2024–Present</div>
+              <div class="timeline-panel-copy"><h4>Postdoctoral researcher · Tsinghua University</h4><p>Works on reliable information access with LLM agents, personalization, social simulation, and human-centered model evaluation.</p></div>
+              <div class="timeline-panel-links"><a href="/attaches/NeurIPS_2024_AssistRAG.pdf">AssistRAG</a><a href="/attaches/AAAI2026-Zhou.pdf">Prosocial LLM Agents</a></div>
+            </article>
+            <article class="timeline-panel" id="timeline-panel-2026" role="tabpanel" aria-labelledby="timeline-tab-2026" data-timeline-panel="2026" hidden>
+              <div class="timeline-panel-period">2026</div>
+              <div class="timeline-panel-copy"><h4>Broadening the human impact of information systems</h4><p>Connects retrieval and agents with public-opinion simulation, neuroimaging evidence, and audits of health-related model behavior.</p></div>
+              <div class="timeline-panel-links"><a href="/attaches/s44360-026-00164-4.pdf">Nature Health</a><a href="https://openreview.net/forum?id=4S92fyThbQ" target="_blank" rel="noopener">ICML Neuroimaging Study</a><a href="/attaches/KDD2026_Wang.pdf">KDD Social Simulation</a></div>
+            </article>
+          </div>
+        </section>
       </section>
 
       <section class="section publications-section" id="publications" aria-labelledby="publications-title">
@@ -454,6 +512,6 @@
     <p>&copy; 2026 Yujia Zhou.</p>
   </footer>
 
-  <script src="/js/main.js?v=20260719-no-water-v1"></script>
+  <script src="/js/main.js?v=20260728-academic-timeline-v1"></script>
 </body>
 </html>
