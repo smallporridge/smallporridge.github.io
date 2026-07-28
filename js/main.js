@@ -1234,64 +1234,16 @@
     const timeline = document.querySelector("[data-academic-timeline]");
     if (!timeline) return;
 
-    const nodes = Array.from(timeline.querySelectorAll("[data-timeline-key]"));
-    const phaseButtons = Array.from(timeline.querySelectorAll("[data-timeline-target]"));
-    const panels = new Map(
-      Array.from(timeline.querySelectorAll("[data-timeline-panel]")).map((panel) => [
-        panel.dataset.timelinePanel,
-        panel
-      ])
-    );
-    const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-    const activate = (key, moveFocus = false) => {
-      const activeNode = nodes.find((node) => node.dataset.timelineKey === key);
-      const activePanel = panels.get(key);
-      if (!activeNode || !activePanel) return;
-
-      nodes.forEach((node) => {
-        const active = node === activeNode;
-        node.classList.toggle("is-active", active);
-        node.setAttribute("aria-selected", String(active));
-        node.tabIndex = active ? 0 : -1;
-      });
-
-      panels.forEach((panel) => {
-        const active = panel === activePanel;
-        panel.hidden = !active;
-        panel.classList.toggle("is-active", active);
-      });
-
-      if (moveFocus) activeNode.focus({ preventScroll: true });
-    };
-
-    nodes.forEach((node, index) => {
-      const key = node.dataset.timelineKey;
-      node.addEventListener("click", () => activate(key));
-      node.addEventListener("focus", () => activate(key));
-
-      if (supportsHover) {
-        node.addEventListener("pointerenter", () => activate(key), { passive: true });
-      }
-
-      node.addEventListener("keydown", (event) => {
-        let nextIndex = null;
-        if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % nodes.length;
-        if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + nodes.length) % nodes.length;
-        if (event.key === "Home") nextIndex = 0;
-        if (event.key === "End") nextIndex = nodes.length - 1;
-        if (nextIndex === null) return;
-        event.preventDefault();
-        activate(nodes[nextIndex].dataset.timelineKey, true);
+    const milestones = Array.from(timeline.querySelectorAll(".timeline-milestone"));
+    milestones.forEach((milestone) => {
+      milestone.addEventListener("click", () => {
+        milestones.forEach((item) => {
+          const active = item === milestone;
+          item.classList.toggle("is-active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
       });
     });
-
-    phaseButtons.forEach((button) => {
-      button.addEventListener("click", () => activate(button.dataset.timelineTarget, true));
-    });
-
-    const initialNode = nodes.find((node) => node.getAttribute("aria-selected") === "true") || nodes[0];
-    if (initialNode) activate(initialNode.dataset.timelineKey);
 
     if (reduceMotion || !("IntersectionObserver" in window)) {
       timeline.classList.add("is-ready");
