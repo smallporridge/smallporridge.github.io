@@ -2063,3 +2063,171 @@ body.nav-open .menu-toggle span + span {
     opacity: 0 !important;
   }
 }
+/* Delight interactions */
+.hamster-pet::before {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  width: 30px;
+  height: 25px;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(circle at 18% 82%, rgba(81, 117, 140, 0.48) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 49% 51%, rgba(81, 117, 140, 0.4) 0 3px, transparent 3.7px),
+    radial-gradient(circle at 80% 20%, rgba(81, 117, 140, 0.3) 0 4px, transparent 4.7px);
+  opacity: 0;
+}
+
+.hamster-pet[data-state="sleep"]::before {
+  animation: pet-dream-drift 2.8s ease-in-out infinite;
+}
+
+.hamster-pet[data-state="curious"] .hamster-svg {
+  animation: hamster-curious-lean 1.4s ease-in-out infinite alternate;
+}
+
+.hamster-pet[data-state="sleep"] .hamster-svg {
+  animation: hamster-sleep-breathe 3.4s ease-in-out infinite;
+}
+
+.hamster-pet[data-state="wake"] .hamster-svg {
+  animation: hamster-wake-stretch 0.64s cubic-bezier(0.2, 0.82, 0.24, 1.18) both;
+}
+
+.hamster-pet[data-state="follow"] .hamster-eye,
+.hamster-pet[data-state="curious"] .hamster-eye,
+.hamster-pet[data-state="wake"] .hamster-eye,
+.hamster-pet[data-state="arrive"] .hamster-eye,
+.hamster-pet[data-state="sleep"] .hamster-eye {
+  animation: none;
+}
+
+.hamster-pet[data-state="follow"] .hamster-eye,
+.hamster-pet[data-state="curious"] .hamster-eye {
+  transform: translate(var(--pet-look-x, 0px), var(--pet-look-y, 0px));
+}
+
+.hamster-pet[data-state="sleep"] .hamster-eye {
+  transform: scaleY(0.12);
+}
+
+.research-flow {
+  animation: none;
+}
+
+.research-flow.is-neural-pulse {
+  animation: research-flow-signal 0.76s ease-out var(--neural-delay, 0ms) both;
+}
+
+.research-node.is-neural-pulse {
+  animation: research-node-signal 0.68s ease-out var(--neural-delay, 0ms) both;
+}
+
+a.paper-title {
+  background-image: linear-gradient(90deg, rgba(105, 132, 112, 0.86), rgba(81, 117, 140, 0.72) 68%, rgba(160, 115, 95, 0.68));
+  background-position: 0 calc(100% - 1px);
+  background-repeat: no-repeat;
+  background-size: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: color 180ms ease, text-decoration-color 180ms ease, background-size 360ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+
+.coauthor-list a.paper-title {
+  background-image: linear-gradient(90deg, rgba(81, 117, 140, 0.82), rgba(105, 132, 112, 0.64));
+}
+
+.paper-title:hover,
+.paper-title:focus-visible {
+  color: var(--clay);
+}
+
+a.paper-title:hover,
+a.paper-title:focus-visible {
+  background-size: 100% 2px;
+  text-decoration-color: transparent;
+}
+
+@keyframes research-flow-signal {
+  0% {
+    opacity: 0.08;
+    filter: blur(0.3px);
+    background-position: 0 50%;
+  }
+
+  42% {
+    opacity: 0.72;
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 0.16;
+    filter: blur(0.12px);
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes research-node-signal {
+  0%,
+  100% {
+    opacity: 0.68;
+    box-shadow: 0 0 0 5px rgba(154, 185, 190, 0.05);
+  }
+
+  46% {
+    opacity: 1;
+    box-shadow: 0 0 0 11px rgba(154, 185, 190, 0.16), 0 8px 20px rgba(92, 119, 125, 0.14);
+  }
+}
+
+@keyframes hamster-curious-lean {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  to {
+    transform: translateY(-2px) rotate(2deg);
+  }
+}
+
+@keyframes hamster-sleep-breathe {
+  0%,
+  100% {
+    transform: translateY(2px) scale(1, 0.985);
+  }
+
+  50% {
+    transform: translateY(3px) scale(1.018, 0.965);
+  }
+}
+
+@keyframes hamster-wake-stretch {
+  0% {
+    transform: translateY(3px) scale(1.02, 0.94);
+  }
+
+  52% {
+    transform: translateY(-5px) scale(0.96, 1.08);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pet-dream-drift {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.84);
+  }
+
+  32% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(1.06);
+  }
+}

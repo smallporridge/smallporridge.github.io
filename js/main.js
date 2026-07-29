@@ -730,6 +730,8 @@
       lockedUntil: 0,
       arrivedCooldownUntil: 0,
       homeTimer: null,
+      sleepTimer: null,
+      sleeping: false,
       frameId: null,
       resizeTimer: null
     };
@@ -903,8 +905,46 @@
 
     const updatePassiveState = () => {
       if (performance.now() < state.lockedUntil) return;
+      if (state.sleeping) {
+        pet.dataset.state = "sleep";
+        return;
+      }
+
       const distToTarget = distance(state.pos, state.target);
-      pet.dataset.state = state.following && distToTarget > 4 ? "follow" : "idle";
+      if (state.following) {
+        pet.dataset.state = distToTarget > 4 ? "follow" : "curious";
+      } else {
+        pet.dataset.state = "idle";
+      }
+    };
+
+    const clearSleepTimer = () => {
+      window.clearTimeout(state.sleepTimer);
+      state.sleepTimer = null;
+    };
+
+    const wakePet = () => {
+      clearSleepTimer();
+      if (!state.sleeping) return;
+      state.sleeping = false;
+      setPetState("wake", 640);
+    };
+
+    const scheduleSleep = () => {
+      if (reduceMotion) return;
+      clearSleepTimer();
+      state.sleepTimer = window.setTimeout(() => {
+        const closeToHome = distance(state.pos, state.target) < 6;
+        if (state.following || !closeToHome || performance.now() < state.lockedUntil) {
+          scheduleSleep();
+          return;
+        }
+
+        state.sleeping = true;
+        pet.style.setProperty("--pet-look-x", "0px");
+        pet.style.setProperty("--pet-look-y", "0px");
+        updatePassiveState();
+      }, 7200);
     };
 
     const setTargetDot = (point, visible) => {
@@ -917,10 +957,15 @@
     const setTargetFromMouse = (point) => {
       if (reduceMotion) return;
 
+      wakePet();
       refreshGeometry();
       const config = currentConfig();
       const center = getPetCenter();
       const distanceFromPet = Math.hypot(point.x - center.x, point.y - center.y);
+      const lookX = clamp((point.x - center.x) / 42, -1, 1) * 2.2;
+      const lookY = clamp((point.y - center.y) / 36, -1, 1) * 1.6;
+      pet.style.setProperty("--pet-look-x", `${lookX.toFixed(2)}px`);
+      pet.style.setProperty("--pet-look-y", `${lookY.toFixed(2)}px`);
 
       if (distanceFromPet > config.senseRadius) {
         state.following = false;
@@ -941,7 +986,10 @@
     };
 
     const triggerInteract = () => {
+      wakePet();
+      state.sleeping = false;
       setPetState("interact", 700);
+      scheduleSleep();
     };
 
     const isPointNearPet = (event, padding = 12) => {
@@ -1010,7 +1058,7 @@
       }
 
       if (performance.now() >= state.lockedUntil) {
-        pet.dataset.state = next.dist > 4 && state.following ? "follow" : "idle";
+        updatePassiveState();
       }
 
       render();
@@ -1020,8 +1068,11 @@
     const returnHome = () => {
       state.following = false;
       if (targetDot) targetDot.classList.remove("is-visible");
+      pet.style.setProperty("--pet-look-x", "0px");
+      pet.style.setProperty("--pet-look-y", "0px");
       state.target = getHomePosition();
       updatePassiveState();
+      scheduleSleep();
     };
 
     const init = () => {
@@ -1030,6 +1081,7 @@
       state.target = { ...home };
       render();
       pet.classList.add("is-ready");
+      scheduleSleep();
 
       if (!reduceMotion) {
         state.frameId = window.requestAnimationFrame(loop);
@@ -1248,6 +1300,9 @@
     };
     const target = { ...state };
     let frameId = null;
+    let activeNodeIndex = -1;
+    let neuralCooldownUntil = 0;
+    let neuralTimers = [];
 
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -1283,12 +1338,44 @@
       if (!frameId) frameId = window.requestAnimationFrame(animate);
     };
 
+    const clearNeuralPulse = () => {
+      neuralTimers.forEach((timer) => window.clearTimeout(timer));
+      neuralTimers = [];
+      nodes.forEach((node) => node.classList.remove("is-neural-pulse"));
+      visual.querySelectorAll(".research-flow").forEach((flow) => flow.classList.remove("is-neural-pulse"));
+    };
+
+    const pulseNetwork = (originIndex) => {
+      const now = performance.now();
+      if (now < neuralCooldownUntil || originIndex < 0) return;
+      neuralCooldownUntil = now + 420;
+
+      const flows = Array.from(visual.querySelectorAll(".research-flow"));
+      clearNeuralPulse();
+      void visual.offsetWidth;
+
+      nodes.forEach((node, index) => {
+        const delay = Math.abs(index - originIndex) * 105;
+        node.style.setProperty("--neural-delay", `${delay}ms`);
+        node.classList.add("is-neural-pulse");
+        neuralTimers.push(window.setTimeout(() => node.classList.remove("is-neural-pulse"), 760 + delay));
+      });
+
+      flows.forEach((flow, index) => {
+        const delay = 70 + index * 105;
+        flow.style.setProperty("--neural-delay", `${delay}ms`);
+        flow.classList.add("is-neural-pulse");
+        neuralTimers.push(window.setTimeout(() => flow.classList.remove("is-neural-pulse"), 820 + delay));
+      });
+    };
+
     const activateNearestNode = (event) => {
       const activeRadius = 96;
       let nearest = null;
+      let nearestIndex = -1;
       let nearestDistance = Infinity;
 
-      nodes.forEach((node) => {
+      nodes.forEach((node, index) => {
         const rect = node.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
@@ -1297,11 +1384,18 @@
         if (dist < nearestDistance) {
           nearestDistance = dist;
           nearest = node;
+          nearestIndex = index;
         }
       });
 
+      const nextIndex = nearestDistance < activeRadius ? nearestIndex : -1;
+      if (nextIndex >= 0 && nextIndex !== activeNodeIndex) {
+        activeNodeIndex = nextIndex;
+        pulseNetwork(nextIndex);
+      }
+
       nodes.forEach((node) => {
-        node.classList.toggle("is-node-active", node === nearest && nearestDistance < activeRadius);
+        node.classList.toggle("is-node-active", node === nearest && nextIndex >= 0);
       });
     };
 
@@ -1338,6 +1432,8 @@
       target.scale = 1;
       visual.classList.remove("is-visual-active");
       if (layer) layer.classList.remove("is-visual-layer-active");
+      activeNodeIndex = -1;
+      clearNeuralPulse();
       nodes.forEach((node) => node.classList.remove("is-node-active"));
       ensureAnimation();
     };
@@ -1350,6 +1446,8 @@
       target.glow = 0.74;
       target.scale = 1.004;
       visual.classList.add("is-visual-active");
+      activeNodeIndex = Math.min(2, nodes.length - 1);
+      pulseNetwork(activeNodeIndex);
       ensureAnimation();
     });
     visual.addEventListener("blur", clear);
